@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --bg: #FBFAF7;
+  --fg: #1C1B19;
+  --muted: #5E5A54;
+  --border: #D9D4CA;
+  --panel: #F3F0EA;
+  --accent: #3B6E4F;
+  --accent-fg: #FFFFFF;
+  --warn-bg: #FBF1DC;
+  --warn-border: #D9A441;
+  --ok: #2E7D4F;
+  --warn: #9A6A00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1B1A19;
+    --fg: #ECEAE6;
+    --muted: #A8A39B;
+    --border: #3D3A36;
+    --panel: #252322;
+    --accent: #5C9A73;
+    --accent-fg: #0F1411;
+    --warn-bg: #332A17;
+    --warn-border: #A8802F;
+    --ok: #7CC497;
+    --warn: #E0B050;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 15px; line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+.page { max-width: 960px; margin: 0 auto; padding: 20px 20px 24px; }
+.page-head h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+.summary { margin: 0; color: var(--muted); max-width: 760px; }
+.section { margin-top: 18px; }
+.section h2 { font-size: 18px; margin: 0 0 8px; line-height: 1.3; }
+.section-body > .text:first-child { margin-top: 0; }
+.text { margin: 0 0 8px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field-label { font-size: 13px; color: var(--muted); }
+.input {
+  font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; width: 100%;
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer; border-radius: 6px; padding: 6px 18px;
+  border: 1px solid var(--border); background: var(--panel); color: var(--fg);
+}
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn:hover { filter: brightness(0.96); }
+.btn:focus-visible, .segment:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.segmented { display: inline-flex; margin-top: 8px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.segment {
+  font: inherit; font-size: 13px; cursor: pointer; padding: 4px 10px; border: 0; background: var(--bg); color: var(--muted);
+}
+.segment + .segment { border-left: 1px solid var(--border); }
+.segment-active { background: var(--panel); color: var(--fg); font-weight: 600; }
+
+.table-wrap { margin-top: 8px; }
+.table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.table th, .table td { text-align: left; padding: 4px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table th { font-weight: 600; color: var(--muted); font-size: 13px; }
+.table td:first-child, .table th:first-child { width: 3.5em; color: var(--muted); }
+
+details.collapsible { border-top: 1px solid var(--border); padding-top: 10px; }
+details.collapsible > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; user-select: none; }
+details.collapsible > summary::-webkit-details-marker { display: none; }
+details.collapsible > summary h2 { margin: 0; }
+.chevron {
+  width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg); transition: transform 0.15s; margin-left: 2px;
+}
+details[open] > summary .chevron { transform: rotate(45deg); }
+details.collapsible > .section-body { padding-top: 10px; }
+
+.props { margin: 0 0 10px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; }
+.prop { display: contents; }
+.props dt { color: var(--muted); }
+.props dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.status { display: inline-block; font-size: 13px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.status-success { color: var(--ok); }
+.status-warning { color: var(--warn); }
+
+.callout { border: 1px solid var(--warn-border); background: var(--warn-bg); border-radius: 6px; padding: 8px 12px; margin: 0 0 10px; }
+.callout-lead { display: block; margin-bottom: 2px; }
+
+/* Keep the board compact on desktop so the collapsed sections fit on one screen. */
+@media (min-width: 761px) {
+  [aria-label="Resulting position"] { max-width: 300px !important; }
+  .page { padding-top: 14px; padding-bottom: 8px; }
+  .section { margin-top: 14px; }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 14px 12px 20px; }
+  .page-head h1 { font-size: 22px; }
+  .props { grid-template-columns: 1fr; gap: 0; }
+  .props dd { margin-bottom: 6px; }
+}
